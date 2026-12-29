@@ -1,5 +1,7 @@
 # MAPA Geotecnologias
 
+Site oficial: [mapageotecnologias.com.br](https://mapageotecnologias.com.br/). Código público: [queirozrm/mapa-geotecnologias](https://github.com/queirozrm/mapa-geotecnologias).
+
 Site institucional reconstruído em JavaScript, HTML e CSS, com um terreno WebGL real como elemento central. O site usa os grafismos vetoriais do kit da MAPA nos modos claro e escuro. A rolagem é nativa e conduz a câmera e a separação das camadas.
 
 ## Abrir com Live Server
@@ -47,7 +49,11 @@ A marca original em SVG e os padrões vetoriais das páginas 18 a 20 do kit fora
 
 ## Publicação e testes
 
-O [pacote de publicação](output/MAPA-site-publicacao.zip) contém o conteúdo de `dist/`. Extraia-o para uma hospedagem estática, mantendo as quatro páginas HTML no mesmo nível e as pastas `assets/` e `public/` junto delas. A pasta `public/` inclui dados, mapas e licenças.
+O GitHub Pages publica a branch `main`, a partir da raiz do repositório. O arquivo `.nojekyll` permite servir diretamente o HTML, CSS, JavaScript e os materiais locais, mantendo o mesmo funcionamento do Live Server. Alterações enviadas para `main` geram uma nova publicação. O domínio oficial está registrado em `CNAME` e nas configurações do GitHub Pages.
+
+No Registro.br, o domínio principal aponta para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153` (registros A). O nome `www` aponta para `queirozrm.github.io` (CNAME). O GitHub fornece o certificado HTTPS após validar o DNS.
+
+O pacote local `output/MAPA-site-publicacao.zip` contém o conteúdo de `dist/`. Extraia-o para uma hospedagem estática, mantendo as quatro páginas HTML no mesmo nível e as pastas `assets/` e `public/` junto delas. A pasta `public/` inclui dados, mapas e licenças.
 
 Para gerar de novo o pacote compilado, execute `npm ci` e depois `npm run build`. Para reconstruir a biblioteca 3D local com base em [three-entry.js](scripts/three-entry.js), execute `npm run vendor:3d`. A renderização usa um único contexto WebGL para o terreno, respeita a preferência de movimento reduzido e oferece imagem alternativa. O mapa urbano e as texturas das escadas carregam quando suas seções se aproximam da área visível.
 
@@ -58,4 +64,6 @@ $env:TEST_BASE_URL='http://127.0.0.1:5500'
 npm test
 ```
 
-Sem a variável, os testes iniciam o servidor Vite local. As [capturas de tela](output/preview/) documentam os estados dos serviços e as páginas complementares.
+Sem a variável, os testes iniciam o servidor Vite local. As capturas locais em `output/preview/` documentam os estados dos serviços e as páginas complementares.
+
+As pastas `backup/`, `output/`, `tmp/` e `node_modules/` não são versionadas. Os arquivos usados pelo site e os dois pacotes dos plugins estão incluídos no repositório.
