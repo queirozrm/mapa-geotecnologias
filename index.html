@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F7F6" />
+    <script>
+      const root = document.documentElement;
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("mapa-theme");
+      } catch {}
+      if (savedTheme) root.dataset.theme = savedTheme;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches)
+        root.dataset.theme = "dark";
+    </script>
+    <meta
+      name="description"
+      content="Mapeamentos temáticos e consultoria, plugins para QGIS, WebGIS, automação de geoprocessamento e capacitação personalizada. Conheça a MAPA Geotecnologias."
+    />
+    <meta
+      property="og:title"
+      content="MAPA Geotecnologias — Fazer um mapa é só o começo"
+    />
+    <meta
+      property="og:description"
+      content="Mapas, ferramentas, automações e treinamentos para melhorar o seu trabalho."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="./assets/terrain-satellite.webp" as="image" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/responsive.css" />
+    <link rel="stylesheet" href="./src/services.css" />
+    <title>MAPA Geotecnologias — Fazer um mapa é só o começo</title>
+    <link rel="stylesheet" href="./src/theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="MAPA Geotecnologias, início"
+          ><img
+            src="./assets/logo.svg"
+            width="238"
+            height="68"
+            alt="MAPA Geotecnologias"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Navegação principal">
+          <a href="#solucoes">Nosso serviço</a>
+          <a href="#contato">Contato</a>
+          <a class="button header-contact" href="#contato"
+            >Conversar sobre um projeto</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-title">Fazer um<br />mapa é só <br />o começo</h1>
+            <p>
+              Mapas, ferramentas, automações e treinamentos para melhorar o seu
+              trabalho.
+            </p>
+            <a class="button" href="#solucoes">Explore as soluções</a>
+          </div>
+          <figure
+            class="hero-stage"
+            id="hero-stage"
+            aria-label="Terreno tridimensional com camadas de informação"
+          >
+            <div
+              class="scene-host is-hero"
+              id="scene-host"
+              data-status="loading"
+            >
+              <div class="scene-picture">
+                <img
+                  class="scene-fallback"
+                  data-src="./assets/terrain-poster.webp"
+                  alt="Visualização do relevo da Serra do Mar sobre as camadas da MAPA"
+                />
+                <canvas
+                  id="terrain-canvas"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Terreno 3D interativo. Arraste para girar ou use as setas do teclado."
+                  aria-describedby="scene-instructions"
+                ></canvas>
+                <p id="scene-error" class="scene-error" hidden>
+                  Este navegador exibe uma imagem estática do relevo.
+                </p>
+              </div>
+              <div class="scene-tools">
+                <div
+                  class="scene-modes"
+                  role="group"
+                  aria-label="Visualização do terreno"
+                >
+                  <button
+                    type="button"
+                    data-view="satellite"
+                    aria-pressed="true"
+                  >
+                    Satélite
+                  </button>
+                  <button
+                    type="button"
+                    data-view="analysis"
+                    aria-pressed="false"
+                  >
+                    Análise
+                  </button>
+                  <button
+                    type="button"
+                    data-view="wireframe"
+                    aria-pressed="false"
+                  >
+                    Malha
+                  </button>
+                </div>
+              </div>
+              <div class="scene-foot">
+                <span id="scene-instructions">Arraste para explorar</span
+                ><span>Serra do Mar · relevo ampliado 2,5×</span>
+              </div>
+            </div>
+          </figure>
+          <a class="scroll-invitation" href="#solucoes"
+            ><svg
+              viewBox="0 0 24 34"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M12 1v29M3 21l9 10 9-10" /></svg
+            >Conheça o nosso serviço</a
+          >
+        </div>
+      </section>
+      <section class="services-area" id="solucoes" aria-label="Nossas soluções">
+        <nav class="service-nav" aria-label="Escolha uma solução">
+          <div class="container service-nav-inner">
+            <a href="#mapas" data-service-nav="0" aria-label="Mapeamentos"
+              ><span class="long-label">Mapeamentos</span
+              ><span class="short-label">Mapas</span></a
+            ><a href="#plugins" data-service-nav="1" aria-label="Plugins QGIS"
+              ><span class="long-label">Plugins QGIS</span
+              ><span class="short-label">Plugins</span></a
+            ><a href="#webgis" data-service-nav="2">WebGIS</a
+            ><a href="#automacoes" data-service-nav="3">Automações</a
+            ><a href="#treinamentos" data-service-nav="4">Capacitação</a>
+          </div>
+        </nav>
+        <div id="service-chapters"></div>
+      </section>
+      <section class="contact" id="contato" aria-labelledby="contact-title">
+        <div class="container contact-inner">
+          <div class="contact-copy">
+            <h2 id="contact-title">
+              Vamos olhar<br />
+              para o seu<br />
+              projeto.
+            </h2>
+            <p>
+              Conte o que sua empresa precisa mapear, automatizar ou aprender.
+            </p>
+            <p class="contact-cnpj">CNPJ 39.312.554/0001-60</p>
+            <a
+              class="contact-channel"
+              href="mailto:rodolfomarcioqueiroz@gmail.com"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m3 6 9 7 9-7" /></svg
+              ><span>rodolfomarcioqueiroz@gmail.com</span></a
+            ><a
+              class="contact-channel"
+              href="https://wa.me/5567984690022"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.5-4.6A9 9 0 1 1 21 11.5Z"
+                />
+                <path
+                  d="M8 7c-2 3 4 10 8 7l-2-2-1.5 1c-1.5-.5-2.5-1.5-3-3L10 9Z"
+                /></svg
+              ><span>+55 (67) 98469-0022</span></a
+            >
+          </div>
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <label
+                >Seu nome <span aria-hidden="true">*</span
+                ><input
+                  type="text"
+                  name="name"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  autocomplete="name" /></label
+              ><label
+                >Empresa<input
+                  type="text"
+                  name="company"
+                  maxlength="120"
+                  autocomplete="organization"
+              /></label>
+            </div>
+            <label
+              >E-mail <span aria-hidden="true">*</span
+              ><input
+                type="email"
+                name="email"
+                required
+                maxlength="160"
+                autocomplete="email" /></label
+            ><label
+              >O que você precisa? <span aria-hidden="true">*</span
+              ><select name="service" required>
+                <option value="">Selecione uma opção</option>
+                <option>Mapeamentos temáticos e consultoria</option>
+                <option>Plugin personalizado para QGIS</option>
+                <option>WebGIS</option>
+                <option>Automação para geoprocessamento</option>
+                <option>Treinamento e capacitação</option>
+                <option>Vamos descobrir juntos</option>
+              </select></label
+            ><label
+              >Conte seu desafio <span aria-hidden="true">*</span
+              ><textarea
+                name="message"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="3000"
+              ></textarea></label
+            ><button type="submit" class="button submit-button">
+              Conversar no Whatsapp
+            </button>
+            <p class="form-status" id="form-status" role="status" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#inicio" aria-label="MAPA Geotecnologias, voltar ao início"
+          ><img
+            src="./assets/logo.svg"
+            width="205"
+            height="59"
+            alt="MAPA Geotecnologias"
+        /></a>
+        <p>Geotecnologia feita para o seu contexto.</p>
+        <div>
+          <button type="button" id="privacy-button">Privacidade</button
+          ><a href="#inicio"
+            >Voltar ao topo
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M12 20V4m-6 6 6-6 6 6" /></svg
+          ></a>
+        </div>
+      </div>
+      <p class="container copyright">
+        © <span id="current-year"></span> MAPA Geotecnologias.
+      </p>
+    </footer>
+    <dialog
+      id="content-dialog"
+      class="content-dialog"
+      aria-labelledby="dialog-title"
+    >
+      <button type="button" class="dialog-close" aria-label="Fechar janela">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <div id="dialog-content"></div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "mapa-geotecnologias",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "playwright test",
+    "vendor:3d": "esbuild scripts/three-entry.js --bundle --format=esm --minify --outfile=src/vendor/three.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

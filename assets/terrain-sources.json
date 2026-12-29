@@ -1,0 +1,34 @@
+{
+  "place": "Serra do Mar, região de Paraty, Brasil",
+  "crs": "EPSG:3857",
+  "bounds": [
+    -4989809.206456305,
+    -2659626.3991827066,
+    -4970241.3272153,
+    -2643268.8751296788
+  ],
+  "center": [
+    -44.72,
+    -23.19
+  ],
+  "tile": {
+    "z": 11,
+    "x": 769,
+    "y": 1159
+  },
+  "demSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/769/1159.png",
+  "demEncoding": "Terrarium: R*256 + G + B/256 - 32768 metres",
+  "demCredit": "SRTM / USGS, via Mapzen Terrain Tiles / AWS Open Data",
+  "imagerySource": "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&STYLES=default&SRS=EPSG%3A3857&BBOX=-4989809.206456305%2C-2659626.3991827066%2C-4970241.3272153%2C-2643268.8751296788&WIDTH=1280&HEIGHT=1070&FORMAT=image%2Fjpeg&TIME=2000-12-01",
+  "imageryLayer": "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual",
+  "imageryDate": "2000-12-01",
+  "imageryCredit": "Landsat / NASA GIBS / USGS",
+  "groundWidthMetres": 17986.87445659828,
+  "verticalExaggeration": 2.5,
+  "note": "Imagem histórica para demonstração visual; camadas temáticas ilustrativas, sem validade técnica.",
+  "renderingNote": "Oceano e valores abaixo do nível do mar apresentados em cota zero; alturas terrestres com exagero vertical de 2,5.",
+  "landElevationRange": [
+    0,
+    1819
+  ]
+}

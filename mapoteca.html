@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F7F6" />
+    <script>
+      const root = document.documentElement;
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("mapa-theme");
+      } catch {}
+      if (savedTheme) root.dataset.theme = savedTheme;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches)
+        root.dataset.theme = "dark";
+    </script>
+    <meta
+      name="description"
+      content="Estamos organizando o acervo de mapas temáticos, que estará disponível em breve."
+    />
+    <title>Mapoteca · MAPA Geotecnologias</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/responsive.css" />
+    <link rel="stylesheet" href="./src/collections.css" />
+    <link rel="stylesheet" href="./src/theme.css" />
+  </head>
+  <body data-page="mapoteca">
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="./index.html#inicio"
+          aria-label="MAPA Geotecnologias, início"
+          ><img
+            src="./assets/logo.svg"
+            width="238"
+            height="68"
+            alt="MAPA Geotecnologias"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Navegação principal">
+          <a href="./index.html#solucoes">Nosso serviço</a>
+          <a class="button header-contact" href="./index.html#contato"
+            >Conversar sobre um projeto</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" class="collection container">
+      <div class="collection-title">
+        <a href="./index.html#mapas" class="back"
+          ><svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M21 12H3m7-7-7 7 7 7" /></svg
+          >Voltar às soluções</a
+        >
+        <h1>Mapoteca</h1>
+      </div>
+      <section class="atlas" aria-label="Acervo de mapas temáticos em preparação">
+        <div class="atlas-info">
+          <h2>Em breve adicionaremos mapas temáticos</h2>
+          <p>Estamos organizando o acervo, que estará disponível em breve.</p>
+        </div>
+        <div id="atlas-grid"></div>
+      </section>
+    </main>
+    <script type="module" src="./src/collections.js"></script>
+  </body>
+</html>

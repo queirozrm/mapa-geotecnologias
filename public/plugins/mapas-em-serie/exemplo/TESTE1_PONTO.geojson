@@ -1,0 +1,14 @@
+{
+"type": "FeatureCollection",
+"name": "TESTE1_PONTO",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4674" } },
+"features": [
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-46.255729870914415,-16.645796525862675]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-46.559609743689514,-16.999289439090855]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-45.523937524231513,-17.470613323395092]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-46.348754321763934,-17.687670375377309]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-45.641768495307581,-16.149666121331894]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-45.951849998139309,-16.031835150255834]}},
+{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[-46.398367362217009,-15.591519416234767]}}
+]
+}

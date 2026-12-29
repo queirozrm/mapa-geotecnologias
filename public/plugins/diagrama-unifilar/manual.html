@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de uso · Diagrama Unifilar Hidrográfico</title>
+<style>
+:root{--ink:#203747;--blue:#204d6b;--muted:#607580;--line:#d4dfe5;--pale:#eff4f6}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.6 'Segoe UI',sans-serif}main{max-width:1050px;margin:auto;background:#fff;padding:32px 40px}header{border-bottom:1px solid var(--line);padding-bottom:24px}.brand{width:240px;max-width:70%;height:auto}h1,h2{color:var(--blue);line-height:1.3}h1{font-size:30px;margin:20px 0 12px}h2{font-size:23px;margin:0 0 14px}p{margin:10px 0}a{color:#176080}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}nav a{padding:6px 10px;background:var(--pale);border-radius:4px;text-decoration:none;font-size:14px}section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:18px}li{margin:8px 0}ol,ul{padding-left:24px}.table-wrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--pale)}code{font:14px Consolas,monospace}figure{margin:20px 0 0;border:1px solid var(--line);border-radius:5px;overflow:hidden}figure a{display:block}figure img{display:block;width:100%;height:auto}figcaption{padding:8px 12px;background:var(--pale);font-size:14px}.schema{display:block;width:100%;max-width:600px;height:auto;margin:16px auto}svg text{font:16px 'Segoe UI',sans-serif;fill:var(--ink)}details{margin-top:16px}summary{cursor:pointer;color:var(--blue);font-weight:bold}.symbol{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:6px}.capture{background:#1769c2}.discharge{background:#d32f40}.point{background:#fff2b3;border:1px solid #c4a84c}.confluence{background:#204d6b;border-radius:0}.small,footer{font-size:14px;color:var(--muted)}footer{padding-top:20px}
+@media(max-width:700px){main{padding:24px 16px}h1{font-size:26px}}@media print{body{background:white}main{max-width:none;padding:0}nav{display:none}h2{break-after:avoid}figure{break-inside:avoid}figure img{max-height:170mm;object-fit:contain}}
+</style>
+</head>
+<body><main>
+<header>
+<img class="brand" src="logo_mapa.png" width="2031" height="583" alt="MAPA Geotecnologias">
+<h1>Diagrama Unifilar Hidrográfico</h1>
+<p>Gere um diagrama a partir de uma hidrografia dividida em recortes. As conexões, os comprimentos e as posições seguem os atributos informados.</p>
+<nav aria-label="Etapas"><a href="#preparar">1 · Prepare a base</a><a href="#campos">2 · Associe as colunas</a><a href="#representacao">3 · Configure</a><a href="#gerar">4 · Gere e confira</a><a href="#exportar">5 · Exporte</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<section id="preparar">
+<h2>1 · Prepare a hidrografia</h2>
+<p>Instale e ative o plugin em <b>Complementos → Gerenciar e Instalar Complementos → Instalar a partir do ZIP</b>. Adicione a hidrografia ao QGIS.</p>
+<ul>
+<li>Divida cada curso hídrico em recortes, na sequência <b>nascente → foz</b>.</li>
+<li>Informe, para cada recorte, o rio, a identificação, o tipo, a posição e o comprimento.</li>
+<li>Use o comprimento de <b>cada recorte</b>, sem acumular a distância dos anteriores.</li>
+</ul>
+<p>O tipo informa o que ocorre no fim do recorte. Para um segmento simples, use <b>TRECHO</b>. A descrição é opcional.</p>
+<svg class="schema" viewBox="0 0 600 150" role="img" aria-labelledby="recortes-title"><title id="recortes-title">Dois recortes de 6 e 8 quilômetros, da nascente à foz.</title><path d="M70 65H530" fill="none" stroke="#204d6b" stroke-width="4"/><circle cx="70" cy="65" r="5" fill="#204d6b"/><circle cx="280" cy="65" r="7" fill="#1769c2"/><rect x="524" y="59" width="12" height="12" fill="#204d6b"/><path d="M435 60L445 65 435 70" fill="none" stroke="#204d6b" stroke-width="3"/><text x="35" y="110">Nascente</text><text x="115" y="40">Recorte 1 · 6 km</text><text x="330" y="40">Recorte 2 · 8 km</text><text x="515" y="110">Foz</text><text x="300" y="140" text-anchor="middle">Comprimento total: 14 km</text></svg>
+<details id="exemplo"><summary>Praticar com o exemplo incluído</summary>
+<p>Abra o plugin e clique em <b>Carregar exemplo de demonstração</b>. Os campos são preenchidos e o diagrama é gerado automaticamente.</p>
+<p>O arquivo está em <a href="exemplo/rede_exemplo_rev03.csv">exemplo/rede_exemplo_rev03.csv</a>. As imagens abaixo usam esse exemplo.</p>
+</details>
+</section>
+
+<section id="campos">
+<h2>2 · Associe as colunas</h2>
+<p>Abra <b>Complementos → Diagrama Unifilar</b>. Selecione a <b>Base hidrográfica</b> e escreva em <b>CH PRINCIPAL</b> o nome do rio principal, exatamente como aparece na tabela.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Campo do painel</th><th>Conteúdo da coluna</th></tr></thead>
+<tbody>
+<tr><td>Coluna do CH</td><td>Rio ao qual o recorte pertence.</td></tr>
+<tr><td>Coluna dos recortes / trechos</td><td>Identificação em sequência: Trecho 1, Trecho 2…</td></tr>
+<tr><td>Coluna do tipo de representação</td><td>TRECHO, RIO, CAPTAÇÃO, LANÇAMENTO, PONTO ou FOZ.</td></tr>
+<tr><td>Coluna da posição local</td><td>DIREITA, ESQUERDA, TOPO ou BASE. TRECHO pode ficar vazio; FOZ dispensa posição.</td></tr>
+<tr><td>Nome todos CHs</td><td>Na hidrografia de linhas, selecione a mesma coluna usada em Coluna do CH.</td></tr>
+<tr><td>Coluna do comprimento do trecho</td><td>Comprimento positivo do recorte. Uma FOZ que apenas marca o término pode ter zero ou ficar vazia.</td></tr>
+<tr><td>Coluna de descrição</td><td>Texto opcional para identificar o recorte ou seu evento.</td></tr>
+</tbody></table></div>
+<p>Para reconhecer as conexões das linhas, mantenha <b>Automático pela seleção dos campos</b>. Cadastre o término de cada afluente como <b>FOZ</b>, tocando o trecho receptor.</p>
+<p class="small">No exemplo de demonstração, a coluna separada NOME_TODOS_CHS informa o afluente nas linhas do tipo RIO. O botão de exemplo já faz essa associação.</p>
+<figure><a href="assets/manual/01_campos.png" target="_blank" rel="noopener"><img src="assets/manual/01_campos.png" width="1440" height="1000" alt="Painel com a camada do exemplo, o rio principal e as colunas associadas." loading="lazy"></a><figcaption>Selecione as colunas correspondentes à sua tabela.</figcaption></figure>
+</section>
+
+<section id="representacao">
+<h2>3 · Configure a representação</h2>
+<p>Escolha o <b>eixo principal</b>, a <b>posição inicial da nascente</b> e a <b>unidade</b> já usada na coluna de comprimento. Selecionar m ou km não converte os valores.</p>
+<p>As posições são locais a cada rio: olhe da foz para a nascente para identificar DIREITA e ESQUERDA. TOPO aponta para a nascente; BASE, para a foz.</p>
+<p>Use <b>Garantir espaçamento mínimo visual</b> para separar elementos próximos. Isso altera o espaço no desenho, preservando os comprimentos informados.</p>
+<figure><a href="assets/manual/02_gerar.png" target="_blank" rel="noopener"><img src="assets/manual/02_gerar.png" width="1440" height="1000" alt="Opções de orientação, unidade, espaçamento e botão Gerar diagrama." loading="lazy"></a><figcaption>Configure a orientação e clique em Gerar diagrama.</figcaption></figure>
+</section>
+
+<section id="gerar">
+<h2>4 · Gere e confira</h2>
+<p>Clique em <b>Gerar diagrama</b>. Amplie com a roda do mouse e arraste para navegar. <b>Ajustar à tela</b> mostra o desenho inteiro.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Elemento</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><span class="symbol confluence" aria-hidden="true"></span>RIO</td><td>Confluência: entrada de um afluente no rio receptor.</td></tr>
+<tr><td><span class="symbol capture" aria-hidden="true"></span>CAPTAÇÃO</td><td>Retirada de água.</td></tr>
+<tr><td><span class="symbol discharge" aria-hidden="true"></span>LANÇAMENTO</td><td>Entrada de carga ou efluente.</td></tr>
+<tr><td><span class="symbol point" aria-hidden="true"></span>PONTO</td><td>Monitoramento ou referência.</td></tr>
+<tr><td>FOZ</td><td>Término do curso hídrico, sem ID próprio.</td></tr>
+</tbody></table></div>
+<p>Confira os números na tabela do desenho e na aba <b>Recortes e IDs</b>. Leia os avisos em <b>Validação</b>. Após alterar os dados ou as opções, gere novamente.</p>
+<figure><a href="assets/manual/03_diagrama.png" target="_blank" rel="noopener"><img src="assets/manual/03_diagrama.png" alt="Diagrama do exemplo com cursos hídricos, eventos e tabela de identificação dos recortes." loading="lazy"></a><figcaption>Exemplo de demonstração na orientação horizontal. Clique na imagem para ampliar.</figcaption></figure>
+</section>
+
+<section id="exportar">
+<h2>5 · Exporte</h2>
+<p>Defina a <b>Largura de exportação</b> e escolha <b>Exportar PNG</b> para imagem ou <b>Exportar SVG</b> para edição vetorial. A tabela de identificação acompanha o desenho.</p>
+<p>Use <b>Recortes CSV</b> para salvar a tabela separadamente. Escolha o nome e a pasta de cada arquivo.</p>
+</section>
+
+<section id="duvidas">
+<h2>Dúvidas rápidas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problema</th><th>O que conferir</th></tr></thead>
+<tbody>
+<tr><td>Rio principal não encontrado</td><td>Confira o nome digitado e a coluna do CH.</td></tr>
+<tr><td>Afluente sem conexão</td><td>Confira os nomes, o registro FOZ e o contato com o trecho receptor. Leia a aba Validação.</td></tr>
+<tr><td>Elementos muito próximos</td><td>Aumente o espaçamento visual ou altere a posição local dos elementos.</td></tr>
+<tr><td>Aviso de fonte ausente</td><td>Instale Century Gothic no sistema e reinicie o QGIS.</td></tr>
+</tbody></table></div>
+<p class="small">O plugin lê a hidrografia sem editar os dados de origem. O diagrama é um esquema; não calcula vazão ou qualidade da água.</p>
+</section>
+<footer>Desenvolvido por Mapa Geotecnologias · <a href="mailto:rodolfomarcioqueiroz@gmail.com">rodolfomarcioqueiroz@gmail.com</a></footer>
+</main></body>
+</html>
+

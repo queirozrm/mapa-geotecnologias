@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="252" viewBox="0 0 388 252">
+ <rect x="2" y="2" width="384" height="248" rx="10" fill="#fff" stroke="#c7d7df" stroke-width="2"/>
+ <text x="20" y="30" font-family="sans-serif" font-size="15" fill="#204d6b">COMO A FOLHA SE ORGANIZA</text>
+ <rect x="20" y="47" width="214" height="184" rx="5" fill="#e9f0ff" stroke="#2563eb" stroke-width="2"/>
+ <path d="M35 197L67 146 110 164 149 99 220 63M33 117L82 90 123 127 173 175 219 145" fill="none" stroke="#90bcc4" stroke-width="6"/>
+ <text x="127" y="216" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#204d6b">Mapa principal</text>
+ <rect x="250" y="47" width="117" height="87" rx="5" fill="#fff8da" stroke="#e0af00" stroke-width="2"/>
+ <rect x="262" y="63" width="13" height="10" fill="#204d6b"/><path d="M284 68H351M284 88H343M284 108H351" stroke="#607580" stroke-width="3"/>
+ <rect x="262" y="83" width="13" height="10" fill="#90bcc4"/><rect x="262" y="103" width="13" height="10" fill="#c6d9c8"/>
+ <text x="309" y="128" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#204d6b">Legenda</text>
+ <rect x="250" y="149" width="117" height="82" rx="5" fill="#fff0f0" stroke="#dc2626" stroke-width="2"/>
+ <path d="M266 171L290 159 323 169 348 160 355 191 325 208 292 197 270 201Z" fill="#c6d9c8" stroke="#607580"/>
+ <circle cx="316" cy="183" r="5" fill="#c4494f"/>
+ <text x="309" y="225" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#204d6b">Localização</text>
+</svg>

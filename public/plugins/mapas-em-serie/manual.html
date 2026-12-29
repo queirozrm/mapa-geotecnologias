@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de uso · Gerador de Mapas em Série</title>
+<style>
+:root{--ink:#203747;--blue:#204d6b;--muted:#607580;--line:#d4dfe5;--pale:#eff4f6}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.6 'Segoe UI',sans-serif}
+main{max-width:1050px;margin:auto;background:white;padding:32px 40px}header{border-bottom:1px solid var(--line);padding-bottom:24px}
+.brand{width:240px;max-width:70%;height:auto}h1,h2{color:var(--blue);line-height:1.3}h1{font-size:30px;margin:20px 0 12px}h2{font-size:23px;margin:0 0 14px}p{margin:10px 0}a{color:#176080}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}nav a{background:var(--pale);padding:6px 10px;text-decoration:none;border-radius:4px;font-size:14px}
+section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:18px}li{margin:8px 0}ol,ul{padding-left:24px}figure{margin:20px 0 0;border:1px solid var(--line);border-radius:5px;overflow:hidden}figure a{display:block}figure img{display:block;width:100%;height:auto}figcaption{padding:8px 12px;background:var(--pale);font-size:14px}
+.schema{display:flex;align-items:center;gap:20px;margin:16px 0}.schema img{width:194px;height:126px}.small,footer{font-size:14px;color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--pale)}code{font:14px Consolas,monospace}details{margin-top:16px}summary{cursor:pointer;color:var(--blue);font-weight:bold}footer{padding-top:20px}
+@media(max-width:700px){main{padding:24px 16px}h1{font-size:26px}.schema{flex-wrap:wrap}}
+@media print{body{background:white}main{max-width:none;padding:0}nav{display:none}h2{break-after:avoid}figure{break-inside:avoid}figure img{max-height:170mm;object-fit:contain}}
+</style>
+</head>
+<body><main>
+<header>
+<img class="brand" src="logo_mapa.png" width="2031" height="583" alt="MAPA Geotecnologias">
+<h1>Gerador de Mapas em Série</h1>
+<p>Crie um mapa para cada coluna escolhida na tabela de uma camada vetorial.</p>
+<nav aria-label="Etapas"><a href="#preparar">Começar</a><a href="#modelo">1 · Layout</a><a href="#area">2 · Área e itens</a><a href="#temas">3 · Temas</a><a href="#auxiliares">4 · Auxiliares</a><a href="#exportar">5 · Exportação</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<section id="preparar">
+<h2>Antes de começar</h2>
+<ol>
+<li>Instale o plugin em <b>Complementos → Gerenciar e Instalar Complementos → Instalar a partir do ZIP</b> e ative-o.</li>
+<li>Adicione ao QGIS a camada de pontos, linhas ou polígonos que deseja mapear. Ela será a <b>camada-base</b>.</li>
+<li>Abra <b>Complementos → Mapas em Série</b> ou clique no ícone de mapas na barra de ferramentas.</li>
+</ol>
+<p>Confira se a camada tem feições, colunas preenchidas e sistema de coordenadas definido.</p>
+<details id="exemplo"><summary>Arquivos para praticar</summary>
+<p>Adicione ao QGIS os arquivos da pasta <b>exemplo</b>, incluída no plugin:</p>
+<ul>
+<li><a href="exemplo/HIDROGRAFIA_TESTE03.geojson">HIDROGRAFIA_TESTE03.geojson</a>: camada-base.</li>
+<li><a href="exemplo/TESTE1_PONTO.geojson">TESTE1_PONTO.geojson</a> e <a href="exemplo/TESTE2_PONTO.geojson">TESTE2_PONTO.geojson</a>: camadas auxiliares.</li>
+</ul>
+<p>Na etapa 3, marque <b>NOME</b> e <b>DIST_DU</b> para gerar dois mapas. Na etapa 4, adicione os dois arquivos de pontos.</p>
+</details>
+</section>
+
+<section id="modelo">
+<h2>1 · Escolha o layout</h2>
+<p>Em <b>Layout pré-definido</b>, selecione uma folha ou um layout do projeto atual. Confira a prévia e clique em <b>Continuar →</b>.</p>
+<p>Para usar uma folha personalizada, crie o layout no QGIS com os itens <b>Mapa</b> e <b>Legenda</b>. Para incluir localização, adicione um segundo item Mapa.</p>
+<figure><a href="assets/manual/01_layout.png" target="_blank" rel="noopener"><img src="assets/manual/01_layout.png" width="1440" height="980" alt="Etapa 1: seleção do layout e prévia da folha." loading="lazy"></a><figcaption>Selecione o layout no campo acima da prévia.</figcaption></figure>
+</section>
+
+<section id="area">
+<h2>2 · Defina a área e os itens</h2>
+<ol>
+<li>Selecione os quadros do <b>mapa principal</b>, da <b>legenda</b> e, se houver, da <b>localização</b>.</li>
+<li>Escolha a <b>camada-base</b>.</li>
+<li>Use a extensão da camada, acrescente margem ou desenhe um retângulo no mapa do QGIS.</li>
+</ol>
+<div class="schema"><img src="assets/layout_guide.svg" width="194" height="126" alt="Esquema com mapa principal azul, legenda amarela e localização vermelha."><p><b>Azul:</b> mapa principal.<br><b>Amarelo:</b> legenda.<br><b>Vermelho:</b> localização.</p></div>
+<p>O fundo <b>Google Satélite</b> é opcional e precisa de internet. Para enxergá-lo sob polígonos, ajuste a transparência do preenchimento da camada-base.</p>
+<figure><a href="assets/manual/02_area_itens.png" target="_blank" rel="noopener"><img src="assets/manual/02_area_itens.png" width="1440" height="980" alt="Etapa 2: seleção dos quadros e da camada-base de hidrografia." loading="lazy"></a><figcaption>As cores identificam os quadros selecionados na folha.</figcaption></figure>
+</section>
+
+<section id="temas">
+<h2>3 · Escolha os mapas e os estilos</h2>
+<ol>
+<li>Marque as colunas que deseja mapear e desmarque as demais.</li>
+<li>Clique duas vezes em <b>Nome do mapa</b> para renomear cada mapa e seu arquivo de saída.</li>
+<li>Clique em <b>Configurar no QGIS…</b> para ajustar símbolos, cores e classes.</li>
+</ol>
+<p>Campos de texto começam com categorias por valor. Campos numéricos começam com cinco intervalos. Você pode mudar o método no editor de simbologia.</p>
+<figure><a href="assets/manual/03_temas.png" target="_blank" rel="noopener"><img src="assets/manual/03_temas.png" width="1440" height="980" alt="Etapa 3: campos NOME e DIST_DU selecionados para gerar dois mapas." loading="lazy"></a><figcaption>Cada coluna marcada gera um mapa.</figcaption></figure>
+</section>
+
+<section id="auxiliares">
+<h2>4 · Adicione camadas auxiliares (opcional)</h2>
+<ol>
+<li>Marque <b>Inserir camadas auxiliares</b> e selecione camadas do projeto ou arquivos externos.</li>
+<li>Mantenha <b>Usar em todos</b> para repetir uma camada na série inteira. Desmarque para escolher mapas específicos.</li>
+<li>Clique em <b>Editar…</b> para ajustar a simbologia. <b>Aplicar</b> ou <b>OK</b> atualiza o mapa e a legenda.</li>
+</ol>
+<p>Use <b>Mapa da prévia</b> para conferir cada tema. Para renomear uma auxiliar na legenda, clique duas vezes no nome da camada. A camada-base já está no mapa.</p>
+<figure><a href="assets/manual/06_auxiliares_depois.png" target="_blank" rel="noopener"><img src="assets/manual/06_auxiliares_depois.png" width="1440" height="980" alt="Etapa 4: hidrografia e duas camadas auxiliares de pontos, com os símbolos na legenda." loading="lazy"></a><figcaption>Os símbolos escolhidos aparecem no mapa e na legenda.</figcaption></figure>
+<details><summary>Onde alterar os símbolos</summary>
+<p>Na linha da auxiliar, clique em <b>Editar…</b>. Ajuste o símbolo no editor e confirme em <b>Aplicar</b> ou <b>OK</b>.</p>
+<figure><a href="assets/manual/05_editor_simbologia.png" target="_blank" rel="noopener"><img src="assets/manual/05_editor_simbologia.png" width="1040" height="730" alt="Editor de simbologia do QGIS com os controles de cor, forma e tamanho do ponto." loading="lazy"></a><figcaption>Editor de simbologia do QGIS.</figcaption></figure>
+</details>
+</section>
+
+<section id="exportar">
+<h2>5 · Confira e exporte</h2>
+<ol>
+<li>Escolha uma pasta existente, o formato <b>PNG</b> ou <b>PDF</b> e o DPI. Para impressão, comece com <b>300 DPI</b>.</li>
+<li>Use <b>Mapa anterior</b> e <b>Próximo mapa</b> para revisar a série. Volte às etapas anteriores se precisar corrigir algo.</li>
+<li>Clique em <b>Executar mapas em série</b>.</li>
+</ol>
+<p>Será salvo um arquivo por mapa, além do relatório de exportação e do memorial com estatísticas. O prefixo é opcional.</p>
+<p>Marque <b>Substituir arquivos existentes</b> para sobrescrever mapas. Os relatórios são atualizados a cada execução; use outro prefixo para preservar os anteriores.</p>
+<figure><a href="assets/manual/07_exportacao.png" target="_blank" rel="noopener"><img src="assets/manual/07_exportacao.png" width="1440" height="980" alt="Etapa 5: pasta, formato, resolução e prévia do mapa para exportação." loading="lazy"></a><figcaption>Revise os mapas antes de executar a série.</figcaption></figure>
+</section>
+
+<section id="duvidas">
+<h2>Dúvidas rápidas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problema</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>Campo sem valores</td><td>Confira a tabela de atributos. Desmarque a coluna ou escolha outro método de simbologia.</td></tr>
+<tr><td>Legenda ultrapassa o quadro</td><td>Reduza o número de classes ou amplie a área da legenda no layout. O plugin mantém o tamanho das fontes e dos símbolos.</td></tr>
+<tr><td>Localização ausente</td><td>Use um layout com dois itens Mapa e selecione o quadro da localização na etapa 2.</td></tr>
+<tr><td>Arquivo ignorado ou erro na exportação</td><td>Consulte o relatório TXT na pasta de saída. Confira a pasta, o prefixo e a opção de substituir arquivos.</td></tr>
+</tbody></table></div>
+<p class="small">As malhas de estados e municípios incluídas são simplificadas para localização. Use dados oficiais adequados para medir áreas ou analisar limites.</p>
+</section>
+<footer>Desenvolvido por Mapa Geotecnologias · <a href="mailto:rodolfomarcioqueiroz@gmail.com">rodolfomarcioqueiroz@gmail.com</a></footer>
+</main></body>
+</html>
+

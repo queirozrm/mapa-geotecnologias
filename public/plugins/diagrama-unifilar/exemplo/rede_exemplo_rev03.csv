@@ -1,0 +1,17 @@
+NOME;RECORTE;TIPO;POSICAO;NOME_TODOS_CHS;COMPRIMENTO;ORDEM
+Rio Principal;Trecho 1;CAPTAÇÃO;DIREITA;Rio Principal;6;1
+Rio Principal;Trecho 2;RIO;ESQUERDA;Rio das Pedras;8;2
+Rio Principal;Trecho 3;PONTO;ESQUERDA;Rio Principal;9;3
+Rio Principal;Trecho 4;RIO;DIREITA;Córrego Azul;7;4
+Rio Principal;Trecho 5;LANÇAMENTO;DIREITA;Rio Principal;10;5
+Rio Principal;Trecho 6;FOZ;;Rio Principal;0;6
+Rio das Pedras;Trecho 1;CAPTAÇÃO;ESQUERDA;Rio das Pedras;2;1
+Rio das Pedras;Trecho 2;RIO;DIREITA;Córrego da Serra;5;2
+Rio das Pedras;Trecho 3;PONTO;DIREITA;Rio das Pedras;3;3
+Rio das Pedras;Trecho 4;FOZ;;Rio das Pedras;0;4
+Córrego da Serra;Trecho 1;CAPTAÇÃO;DIREITA;Córrego da Serra;1;1
+Córrego da Serra;Trecho 2;TRECHO;;Córrego da Serra;1,5;2
+Córrego da Serra;Trecho 3;FOZ;;Córrego da Serra;0;3
+Córrego Azul;Trecho 1;PONTO;DIREITA;Córrego Azul;3;1
+Córrego Azul;Trecho 2;LANÇAMENTO;ESQUERDA;Córrego Azul;2;2
+Córrego Azul;Trecho 3;FOZ;;Córrego Azul;0;3

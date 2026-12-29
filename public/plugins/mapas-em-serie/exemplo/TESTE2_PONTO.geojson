@@ -1,0 +1,24 @@
+{
+"type": "FeatureCollection",
+"name": "TESTE2_PONTO",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4674" } },
+"features": [
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-47.099151558616747,-15.89539928900987]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-46.634029304369136,-16.174472641558435]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-46.875892876577893,-16.664401416032579]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-46.218520090574614,-17.135725300336816]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-45.697583165817292,-16.639594895806038]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-45.207654391343148,-16.137262861218623]}},
+{"type":"Feature","properties":{"CAMADA":"S"},"geometry":{"type":"Point","coordinates":[-45.04641200987065,-16.807038907335176]}},
+{"type":"Feature","properties":{"CAMADA":"N"},"geometry":{"type":"Point","coordinates":[-45.647970125364211,-17.687670375377309]}},
+{"type":"Feature","properties":{"CAMADA":"N"},"geometry":{"type":"Point","coordinates":[-45.827817397006619,-18.227212190304531]}},
+{"type":"Feature","properties":{"CAMADA":"N"},"geometry":{"type":"Point","coordinates":[-46.218520090574607,-18.227212190304531]}},
+{"type":"Feature","properties":{"CAMADA":"N"},"geometry":{"type":"Point","coordinates":[-46.286738021197593,-17.836509496736543]}},
+{"type":"Feature","properties":{"CAMADA":"N"},"geometry":{"type":"Point","coordinates":[-46.925505917030968,-17.786896456283465]}},
+{"type":"Feature","properties":{"CAMADA":"Q"},"geometry":{"type":"Point","coordinates":[-46.063479339158739,-17.0613057396572]}},
+{"type":"Feature","properties":{"CAMADA":"Q"},"geometry":{"type":"Point","coordinates":[-45.709986425930559,-17.123322040223549]}},
+{"type":"Feature","properties":{"CAMADA":"Q"},"geometry":{"type":"Point","coordinates":[-46.460383662783357,-15.870592768783332]}},
+{"type":"Feature","properties":{"CAMADA":"Q"},"geometry":{"type":"Point","coordinates":[-46.627827674312499,-15.60392267634804]}},
+{"type":"Feature","properties":{"CAMADA":"Q"},"geometry":{"type":"Point","coordinates":[-46.168907050121526,-15.659737346857751]}}
+]
+}

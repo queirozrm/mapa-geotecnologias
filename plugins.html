@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F7F6" />
+    <script>
+      const root = document.documentElement;
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("mapa-theme");
+      } catch {}
+      if (savedTheme) root.dataset.theme = savedTheme;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches)
+        root.dataset.theme = "dark";
+    </script>
+    <meta
+      name="description"
+      content="Plugins que a Mapa Geotecnologias disponibiliza gratuitamente para a comunidade de geoprocessamento."
+    />
+    <title>Plugins para QGIS · MAPA Geotecnologias</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/responsive.css" />
+    <link rel="stylesheet" href="./src/collections.css" />
+    <link rel="stylesheet" href="./src/theme.css" />
+  </head>
+  <body data-page="plugins">
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="./index.html#inicio"
+          aria-label="MAPA Geotecnologias, início"
+          ><img
+            src="./assets/logo.svg"
+            width="238"
+            height="68"
+            alt="MAPA Geotecnologias"
+        /></a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Navegação principal">
+          <a href="./index.html#solucoes">Nosso serviço</a>
+          <a class="button header-contact" href="./index.html#contato"
+            >Conversar sobre um projeto</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" class="collection container">
+      <div class="collection-title">
+        <a href="./index.html#plugins" class="back"
+          ><svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M21 12H3m7-7-7 7 7 7" /></svg
+          >Voltar às soluções</a
+        >
+        <h1>Plugins para QGIS</h1>
+        <p class="collection-description">
+          Plugins que a Mapa Geotecnologias disponibiliza gratuitamente para a
+          comunidade de geoprocessamento.
+        </p>
+      </div>
+      <section
+        class="catalog-grid"
+        id="plugin-grid"
+        aria-label="Exemplos de plugins"
+      ></section>
+      <dialog
+        id="plugin-dialog"
+        class="content-dialog plugin-dialog"
+        aria-labelledby="plugin-dialog-title"
+      >
+        <button type="button" class="dialog-close" aria-label="Fechar janela">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <h2 id="plugin-dialog-title"></h2>
+        <div class="plugin-dialog-actions"></div>
+      </dialog>
+    </main>
+    <script type="module" src="./src/collections.js"></script>
+  </body>
+</html>
